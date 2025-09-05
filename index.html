@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swin Room - Tienda de Ropa Retro/Vintage</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="img/icons/SR.ico" type="image/x-icon">
+    
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <!-- Aquí colocas tu logo -->
+                <img src="img/logo.jpeg" alt="Swin Room Logo" class="logo-img">
+                <h1></h1>
+            </div>
+            
+            <nav class="nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Estilo Swinroomlovers❤️</h2>
+            <p>Descubre nuestra colección oversize y boxyfit con estilo old money</p>
+            <button class="cta-button" onclick="scrollToProducts()">Explorar Colección</button>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <section id="productos" class="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestra Colección</h2>
+            
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">Todo</button>
+                <button class="filter-btn" onclick="filterProducts('camisas')">Camisas</button>
+                <button class="filter-btn" onclick="filterProducts('pantalones')">Pantalones</button>
+                <button class="filter-btn" onclick="filterProducts('busos')">Busos</button>
+                <button class="filter-btn" onclick="filterProducts('gorras')">Gorras</button>
+                <button class="filter-btn" onclick="filterProducts('accesorios')">Accesorios</button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="productos-grid" id="productosGrid">
+                
+                <!-- Camisas -->
+                <div class="product-card" data-category="camisas">
+                    <div class="product-image">
+                        <!-- section the camisass -->
+                        <img src="img/camisas/camisa1.jpg" alt="Camisa Oversize 1">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Camisa Oversize Vintage', 45000, 'img/camisas/camisa1.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Camisa Oversize Vintage</h3>
+                        <p class="price">$45.000</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="camisas">
+                    <div class="product-image">
+                        <img src="img/camisas/camisas2.jpg" alt="Camisa Boxyfit 2">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Camisa Boxyfit Retro', 48000, 'img/camisas/camisas2.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Camisa Boxyfit Retro</h3>
+                        <p class="price">$48.000</p>
+                    </div>
+                </div>
+
+                <!-- Pantalones -->
+                <div class="product-card" data-category="pantalones">
+                    <div class="product-image">
+                        <img src="img/pantalon/pantalon1.jpg" alt="Pantalón Wide Leg">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Pantalón Wide Leg', 65000, 'img/pantalon/pantalon1.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pantalón Wide Leg</h3>
+                        <p class="price">$65.000</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="pantalones">
+                    <div class="product-image">
+                        <img src="img/pantalon/pantalon2.jpg" alt="Pantalón Vintage">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Pantalón Vintage Old Money', 70000, 'img/pantalon/pantalon2.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pantalón Vintage Old Money</h3>
+                        <p class="price">$70.000</p>
+                    </div>
+                </div>
+
+                <!-- Busos -->
+                <div class="product-card" data-category="busos">
+                    <div class="product-image">
+                        <img src="img/buso/buso1.jpg" alt="Buso Oversize">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Buso Oversize Minimalist', 55000, 'img/buso/buso1.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Buso Oversize Minimalist</h3>
+                        <p class="price">$55.000</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="busos">
+                    <div class="product-image">
+                        <img src="img/buso/buso2.jpg" alt="Hoodie Vintage">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Hoodie Vintage Style', 60000, 'img/buso/buso2.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Hoodie Vintage Style</h3>
+                        <p class="price">$60.000</p>
+                    </div>
+                </div>
+
+                <!-- Gorras -->
+                <div class="product-card" data-category="gorras">
+                    <div class="product-image">
+                        <img src="img/gorra/gorra1.jpg" alt="Gorra Vintage">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Gorra Vintage Classic', 25000, 'img/gorra/gorra1.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gorra Vintage Classic</h3>
+                        <p class="price">$25.000</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="gorras">
+                    <div class="product-image">
+                        <img src="img/gorra/gorra2.jpg" alt="Bucket Hat">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Bucket Hat Retro', 28000, 'img/gorra/gorra2.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Bucket Hat Retro</h3>
+                        <p class="price">$28.000</p>
+                    </div>
+                </div>
+
+                <!-- Accesorios -->
+                <div class="product-card" data-category="accesorios">
+                    <div class="product-image">
+                        <img src="img/cadena/cadena2.jpg" alt="Cadena Vintage">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Cadena Vintage Gold', 35000, 'img/cadena/cadena2.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Cadena Vintage Gold</h3>
+                        <p class="price">$35.000</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accesorios">
+                    <div class="product-image">
+                        <img src="img/gafas/gafa1.jpg" alt="Gafas Retro">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" onclick="addToCart('Gafas Retro Style', 40000, 'img/gafas/gafa1.jpg')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gafas Retro Style</h3>
+                        <p class="price">$40.000</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito Lateral -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Los items se añaden dinámicamente -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i>
+                Pedir por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay del carrito -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+   <!-- Ubicación Section -->
+    <section id="ubicacion" class="ubicacion">
+        <div class="container">
+            <h2 class="section-title">Nuestra Ubicación</h2>
+            <div class="location-content">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!4v1757002399732!6m8!1m7!1sWTnG2482Eg5HSS6VtQ_lTQ!2m2!1d-0.2554976465373028!2d-79.18511978403876!3f165.65634723559256!4f-6.944066386205748!5f1.1924812503605782" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                
+                <div class="store-image-container">
+                    <div class="store-image">
+                        <!-- EL LOCALLL IMAGEN AHORAAA -->
+                        <img src="img/localswingroom.png" alt="Swin Room - Nuestro Local" class="store-photo">
+                        <div class="store-info-overlay">
+                            <h3>Swin Room</h3>
+                            <p>Nuestro local físico</p>
+                            <div class="store-features">
+                                <div class="feature">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Lun - Sab: 9AM - 7PM</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Santo Domingo, Ecuador</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+593 XXX XXX XXX</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Swin Room</h3>
+                    <p>Tu tienda con la mejor merch de la tierrita</p>
+                    
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/swin.room/" target="_blank">
+                            
+                            <img src="img/social/Instagram1.png" alt="Instagram" class="social-icon">
+                        </a>
+                        <a href="https://www.tiktok.com/@swin.room" target="_blank">
+                            
+                            <img src="img/social/tiktok.png" alt="TikTok" class="social-icon">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>WhatsApp: +593 XXX XXX XXX</p>
+                    <p>Email: info@swinroom.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2XXX Swin Room. Todos los derechos reservados preview.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
